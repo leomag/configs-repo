@@ -11,7 +11,6 @@ spring:
           uri: lb://samokat-service
           predicates:
             - Path=/samokat/**
-            - Method=POST
 	
   eureka:
     client:
@@ -19,7 +18,3 @@ spring:
        defaultZone: http://localhost:8761/eureka-server/
        register-with-eureka: true
        fetch-registry: true
-    instance:
-      prefer-ip-address: true
-      lease-renewal-interval-in-seconds: 10
-      lease-expiration-duration-in-seconds: 30	
