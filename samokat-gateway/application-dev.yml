@@ -1,0 +1,25 @@
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: sber
+          uri: lb://samokat-service
+          predicates:
+            - Path=/**
+            - Method=POST
+	
+  eureka:
+    client:
+     service-url:
+       defaultZone: http://localhost:8761/eureka-server/
+       register-with-eureka: true
+       fetch-registry: true
+    instance:
+      prefer-ip-address: true
+      lease-renewal-interval-in-seconds: 10
+      lease-expiration-duration-in-seconds: 30	
