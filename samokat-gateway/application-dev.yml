@@ -7,10 +7,10 @@ spring:
           enabled: true
           lower-case-service-id: true
       routes:
-        - id: sber
+        - id: samokat-service
           uri: lb://samokat-service
           predicates:
-            - Path=/**
+            - Path=/samokat/**
             - Method=POST
 	
   eureka:
